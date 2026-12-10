@@ -1,5 +1,11 @@
 /* As fontes (DM Sans e Playfair Display) são carregadas pelo <link> no index.html */
 
+/* =========================================================
+   VARIÁVEIS
+   Tamanhos fluidos: clamp(mínimo, preferido com vw, máximo).
+   Assim texto, espaços e imagens acompanham a largura da tela
+   em vez de "saltar" apenas em alguns pontos de quebra.
+   ========================================================= */
 :root {
   --black: #050505;
   --cream: #f7f0e6;
@@ -7,24 +13,56 @@
   --brown: #4b3021;
   --gold: #ffb900;
   --line: #e8ded0;
+
+  /* Largura máxima do conteúdo (telas ultralargas ficam centralizadas) */
+  --page-max: 105rem;
+
+  /* Margem lateral das seções: fluida, e nunca maior que o necessário
+     para centralizar o conteúdo em --page-max */
+  --gutter: max(
+    clamp(1rem, 4.5vw, 4.5rem),
+    calc((100% - var(--page-max)) / 2)
+  );
+
+  /* Logo */
+  --logo: clamp(4.5rem, 1rem + 11.5vw, 11.25rem);
+
+  /* Tipografia fluida */
+  --fs-nav: clamp(1rem, 0.85rem + 0.75vw, 1.5rem);
+  --fs-lg: clamp(1rem, 0.8rem + 0.75vw, 1.5625rem);
+  --fs-md: clamp(0.9375rem, 0.75rem + 0.65vw, 1.375rem);
+  --fs-eyebrow: clamp(0.75rem, 0.7rem + 0.7vw, 1.375rem);
+  --fs-h1: clamp(1.75rem, 1rem + 3.6vw, 6rem);
+  --fs-h2: clamp(1.5rem, 1rem + 2vw, 4.1rem);
+  --fs-button: clamp(1rem, 0.85rem + 0.7vw, 1.625rem);
 }
 
-* {
+/* Telas grandes: aumenta a base (todos os tamanhos em rem acompanham) */
+@media (min-width: 1920px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 2560px) {
+  html {
+    font-size: 137.5%;
+  }
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  * {
-    transition: none !important;
-  }
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -32,6 +70,10 @@ body {
   background: var(--black);
   color: white;
   font-family: "DM Sans", Arial, sans-serif;
+}
+
+img {
+  max-width: 100%;
 }
 
 a {
@@ -44,66 +86,104 @@ button {
   cursor: pointer;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 :focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
 
-/* ---------- Cabeçalho ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+/* Margens laterais padrão (respeitam o "notch" em celulares deitados) */
+.topbar,
+.hero,
+.intro,
+.products,
+.contact,
+.footer {
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+/* =========================================================
+   CABEÇALHO
+   ========================================================= */
 .topbar {
-  min-height: 220px;
-  padding: 18px 4.5%;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 30px;
+  gap: clamp(0.75rem, 2vw, 1.875rem);
+  padding-top: clamp(0.5rem, 1.5vw, 1.125rem);
+  padding-bottom: clamp(0.5rem, 1.5vw, 1.125rem);
+  position: relative;
+}
+
+.brand {
+  display: block;
+  flex-shrink: 0;
 }
 
 .brand-mark {
-  width: 180px;
-  height: 180px;
+  width: var(--logo);
+  height: var(--logo);
   display: block;
   object-fit: contain;
 }
 
-/* Menu */
 .navigation {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 4vw, 38px);
-  padding-top: 52px;
+  gap: clamp(0.75rem, 4vw, 2.375rem);
   font-weight: 600;
 }
 
 .navigation a {
-  font-size: 24px;
+  font-size: var(--fs-nav);
   transition: color 0.2s;
 }
 
-.navigation a:hover {
-  color: var(--gold);
+@media (hover: hover) {
+  .navigation a:hover {
+    color: var(--gold);
+  }
 }
 
 .cart-button {
-  font-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: var(--fs-nav);
   background: transparent;
   color: white;
   border: 1px solid #555;
   border-radius: 999px;
-  padding: 10px 15px;
+  padding: 0.4em 0.65em;
 }
 
 #cartCount {
   display: inline-grid;
   place-items: center;
-  min-width: 30px;
-  height: 30px;
-  margin-left: 10px;
-  border-radius: 50%;
+  min-width: 1.25em;
+  height: 1.25em;
+  padding: 0 0.3em;
+  margin-left: 0.4em;
+  border-radius: 999px;
   background: var(--gold);
   color: #23190a;
-  font-size: 24px;
+  font-size: 0.9em;
   font-weight: 600;
 }
 
@@ -111,27 +191,30 @@ button {
   display: none;
 }
 
-/* ---------- Banner principal ---------- */
-
+/* =========================================================
+   BANNER PRINCIPAL
+   ========================================================= */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: 5.5%;
+  gap: clamp(1.5rem, 5.5vw, 5.5rem);
   align-items: center;
-  padding: 12px 1.2% 70px 0.6%;
-  min-height: 580px;
+  padding-top: clamp(0.5rem, 1vw, 0.75rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4.375rem);
 }
 
 .hero-copy {
-  padding: 38px 0 25px;
+  padding-top: clamp(1rem, 3vw, 2.375rem);
+  padding-bottom: clamp(0.5rem, 2vw, 1.5rem);
 }
 
 h1 {
-  margin: 0 0 28px 100px;
-  font-size: clamp(25px, 4.7vw, 100px);
-  line-height: 0.99;
+  margin: 0 0 clamp(1rem, 2vw, 1.75rem);
+  font-size: var(--fs-h1);
+  line-height: 1;
   letter-spacing: -0.045em;
   font-weight: 700;
+  overflow-wrap: break-word;
 }
 
 h1 span {
@@ -139,54 +222,57 @@ h1 span {
 }
 
 .hero-description {
-  max-width: 800px;
+  max-width: 50rem;
   color: #b9b7b4;
-  font-size: 25px;
+  font-size: var(--fs-lg);
   line-height: 1.55;
-  margin: 0 100px 20px 100px;
+  margin: 0 0 clamp(1rem, 1.6vw, 1.5rem);
 }
 
 .primary-button {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  min-height: 46px;
+  min-height: 2.875rem;
   border: 0;
   border-radius: 4px;
-  padding: 10px 21px;
+  padding: 0.4em 0.8em;
+  margin: 0;
   background: var(--gold);
   color: #2a1b00;
   font-weight: 700;
-  font-size: 26px;
+  font-size: var(--fs-button);
+  line-height: 1.2;
+  text-align: center;
   letter-spacing: 0.02em;
   transition: transform 0.2s, background 0.2s;
-  margin: 0 100px;
 }
 
-.primary-button:hover {
-  transform: translateY(-2px);
-  background: #ffc62e;
+@media (hover: hover) {
+  .primary-button:hover {
+    transform: translateY(-2px);
+    background: #ffc62e;
+  }
 }
 
 .hero-image-wrap {
-  position: relative;
   align-self: stretch;
-  min-height: 360px;
 }
 
 .hero-image {
   width: 100%;
   height: 100%;
-  min-height: 560px;
-  max-height: 920px;
+  min-height: clamp(17.5rem, 38vw, 35rem);
+  max-height: 57.5rem;
   object-fit: cover;
   object-position: 65% 10%;
   display: block;
   border-radius: 4px;
 }
 
-/* ---------- Seções claras ---------- */
-
+/* =========================================================
+   SEÇÕES CLARAS
+   ========================================================= */
 .section-light {
   background: var(--paper);
   color: var(--brown);
@@ -194,15 +280,16 @@ h1 span {
 
 .intro {
   text-align: center;
-  padding: 82px 20px 65px;
+  padding-top: clamp(2.5rem, 6vw, 5.125rem);
+  padding-bottom: clamp(2rem, 4.5vw, 4rem);
 }
 
 .eyebrow {
   color: #b18b64;
-  font-size: 22px;
+  font-size: var(--fs-eyebrow);
   letter-spacing: 0.22em;
   font-weight: 600;
-  margin: 0 0 10px;
+  margin: 0 0 0.6em;
 }
 
 .intro h2,
@@ -210,32 +297,41 @@ h1 span {
 .course-copy h2,
 .contact h2 {
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(22px, 3vw, 67px);
+  font-size: var(--fs-h2);
   line-height: 1.1;
   font-weight: 500;
-  margin: 0 0 18px;
+  margin: 0 0 0.3em;
+  overflow-wrap: break-word;
+}
+
+.intro h2,
+.contact h2 {
+  text-wrap: balance;
 }
 
 .intro > p:last-child {
-  max-width: 800px;
+  max-width: 50rem;
   margin: 0 auto;
   color: #766a60;
-  line-height: 1.2;
-  font-size: 22px;
+  line-height: 1.45;
+  font-size: var(--fs-md);
 }
 
-/* ---------- Produtos ---------- */
-
+/* =========================================================
+   PRODUTOS
+   ========================================================= */
 .products {
-  padding: 45px 6% 40px;
+  padding-top: clamp(1.75rem, 3.5vw, 2.8rem);
+  padding-bottom: clamp(2rem, 4vw, 2.5rem);
 }
 
 .section-heading {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: end;
-  gap: 10px;
-  margin-bottom: 32px;
+  align-items: flex-end;
+  gap: 0.75rem 2rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .section-heading h2 {
@@ -243,20 +339,25 @@ h1 span {
 }
 
 .section-heading > p {
+  flex: 1 1 18rem;
+  max-width: 26.25rem;
   color: #766a60;
-  max-width: 420px;
-  line-height: 1.6;
+  line-height: 1.5;
   margin: 0;
-  font-size: 26px;
+  font-size: clamp(1rem, 0.8rem + 0.8vw, 1.625rem);
 }
 
+/* O número de colunas se adapta sozinho à largura disponível */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: clamp(1rem, 2.2vw, 1.875rem);
 }
 
 .product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   background: white;
 }
 
@@ -269,112 +370,129 @@ h1 span {
 }
 
 .product-info {
-  padding: 18px 10px 4px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(0.75rem, 1.5vw, 1.125rem) clamp(0.5rem, 1vw, 0.625rem) 0.5rem;
 }
 
 .product-info h3 {
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 28px;
+  font-size: clamp(1.0625rem, 0.9rem + 0.7vw, 1.75rem);
   font-weight: 500;
-  margin: 0 0 7px;
+  margin: 0 0 0.3em;
+  overflow-wrap: break-word;
 }
 
+/* O texto ocupa o espaço livre: os botões ficam alinhados na base dos cards */
 .product-info p {
+  flex: 1;
   color: #86796d;
-  font-size: 22px;
+  font-size: clamp(0.8125rem, 0.7rem + 0.4vw, 1.125rem);
   line-height: 1.5;
-  min-height: 42px;
-  margin: 0 0 13px;
+  margin: 0 0 0.8rem;
 }
 
 .product-bottom {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 0.6rem 0.75rem;
 }
 
 .price {
   font-weight: 700;
-  font-size: 26px;
+  font-size: clamp(1rem, 0.85rem + 0.6vw, 1.625rem);
 }
 
 .add-button {
+  flex: 1 1 9rem;
+  min-height: 2.75rem;
   background: transparent;
   border: 1px solid #b8a48e;
   color: var(--brown);
-  padding: 8px;
-  font-size: 22px;
+  padding: 0.5rem;
+  font-size: clamp(0.75rem, 0.65rem + 0.4vw, 1.125rem);
   font-weight: 600;
   border-radius: 3px;
 }
 
-.add-button:hover {
-  background: var(--brown);
-  color: white;
+@media (hover: hover) {
+  .add-button:hover {
+    background: var(--brown);
+    color: white;
+  }
 }
 
-/* ---------- Cursos ---------- */
-
+/* =========================================================
+   CURSOS
+   ========================================================= */
 .course-section {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 770px;
   background: #e9ddcb;
   color: var(--brown);
 }
 
 .course-art {
-  min-height: 300px;
+  min-height: clamp(17.5rem, 53vw, 48rem);
   background: url("img/produtos/curso1.jpeg") center / cover;
 }
 
 .course-copy {
-  padding: clamp(25px, 5vw, 180px);
+  padding: clamp(1.5rem, 5vw, 11.25rem);
   align-self: center;
 }
 
 .course-copy p:not(.eyebrow) {
-  line-height: 1.7;
+  line-height: 1.65;
   color: #766a60;
-  margin: 0 0 26px;
-  font-size: 25px;
+  margin: 0 0 1.6rem;
+  font-size: var(--fs-lg);
 }
 
-/* ---------- Contato e rodapé ---------- */
-
+/* =========================================================
+   CONTATO E RODAPÉ
+   ========================================================= */
 .contact {
   text-align: center;
-  padding: 90px 20px 85px;
+  padding-top: clamp(3rem, 7vw, 5.6rem);
+  padding-bottom: clamp(3rem, 6.5vw, 5.3rem);
 }
 
 .contact > p:not(.eyebrow) {
   color: #766a60;
-  margin: 0 auto 27px;
-  line-height: 1.6;
-  max-width: 640px;
-  font-size: 25px;
+  margin: 0 auto 1.7rem;
+  line-height: 1.5;
+  max-width: 40rem;
+  font-size: var(--fs-lg);
 }
 
 .footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 20px;
   align-items: center;
-  padding: 25px 40px;
+  gap: 0.75rem 1.5rem;
+  padding-top: clamp(1.25rem, 2.5vw, 1.5625rem);
+  padding-bottom: calc(
+    clamp(1.25rem, 2.5vw, 1.5625rem) + env(safe-area-inset-bottom, 0px)
+  );
   background: var(--black);
   color: #aaa39a;
-  font-size: 24px;
+  font-size: clamp(0.875rem, 0.7rem + 0.6vw, 1.5rem);
 }
 
 .footer-brand {
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 24px;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
   color: var(--cream);
 }
 
-/* ---------- Sacola ---------- */
-
+/* =========================================================
+   SACOLA
+   ========================================================= */
 .cart-overlay {
   position: fixed;
   inset: 0;
@@ -387,15 +505,17 @@ h1 span {
   z-index: 21;
   right: 0;
   top: 0;
+  height: 100vh;
   height: 100dvh;
-  width: min(450px, 100%);
+  width: min(28rem, 100%);
   background: var(--paper);
   color: var(--brown);
-  padding: 24px;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  padding-bottom: calc(clamp(1rem, 4vw, 1.5rem) + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   transform: translateX(102%);
-  /* Fechada: some da ordem de tabulação depois da animação */
+  /* Fechada: sai da ordem de tabulação depois da animação */
   visibility: hidden;
   transition: transform 0.25s ease, visibility 0s linear 0.25s;
 }
@@ -411,51 +531,54 @@ h1 span {
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
-  padding-bottom: 18px;
+  padding-bottom: 0.75rem;
 }
 
 .cart-header h2 {
-  font: 500 18px "Playfair Display", Georgia, serif;
+  font: 500 1.25rem "Playfair Display", Georgia, serif;
   margin: 0;
 }
 
 .cart-header button {
+  width: 2.75rem;
+  height: 2.75rem;
   border: 0;
   background: transparent;
-  font-size: 16px;
+  font-size: 1.125rem;
   color: var(--brown);
 }
 
 .cart-items {
   flex: 1;
   overflow: auto;
-  padding: 12px 0;
+  padding: 0.75rem 0;
 }
 
 .empty-cart {
   color: #8b7c6e;
   text-align: center;
-  padding: 35px 0;
-  font-size: 14px;
+  padding: 2.2rem 0;
+  font-size: 0.9375rem;
 }
 
 .cart-item {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px;
-  padding: 15px 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  padding: 0.95rem 0;
   border-bottom: 1px solid var(--line);
 }
 
 .cart-item h3 {
-  margin: 0 0 5px;
-  font-size: 16px;
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
 }
 
 .cart-item p {
   margin: 0;
   color: #8b7c6e;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .cart-item-side {
@@ -463,149 +586,115 @@ h1 span {
   flex-direction: column;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 15px;
+  gap: 0.5rem;
+  font-size: 1rem;
 }
 
 .cart-item button {
+  min-height: 2.25rem;
   background: none;
   border: 0;
   color: #a34c2d;
-  font-size: 15px;
+  font-size: 0.9375rem;
   text-decoration: underline;
 }
 
 .qty {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 2px 6px;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding: 0.1rem 0.3rem;
   border: 1px solid var(--line);
   border-radius: 999px;
 }
 
 .cart-item .qty button {
-  width: 28px;
-  height: 28px;
+  width: 2.25rem;
+  height: 2.25rem;
+  min-height: 0;
   padding: 0;
   border-radius: 50%;
   color: var(--brown);
-  font-size: 18px;
+  font-size: 1.25rem;
   line-height: 1;
   text-decoration: none;
 }
 
-.cart-item .qty button:hover {
-  background: var(--line);
+@media (hover: hover) {
+  .cart-item .qty button:hover {
+    background: var(--line);
+  }
 }
 
 .qty span {
-  min-width: 20px;
+  min-width: 1.5rem;
   text-align: center;
   font-weight: 600;
 }
 
 .cart-footer {
   border-top: 1px solid var(--line);
-  padding-top: 18px;
+  padding-top: 1rem;
 }
 
 .cart-total {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 18px;
-  font-size: 18px;
+  margin-bottom: 1rem;
+  font-size: 1.125rem;
 }
 
-/* Seletor mais específico para vencer a margem de .primary-button
-   (antes o botão ultrapassava a largura do painel) */
+/* Seletor mais específico para não herdar o tamanho do botão da página */
 .primary-button.checkout-button {
   width: 100%;
-  margin: 0;
-  font-size: 20px;
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
 }
 
-/* ---------- Responsivo ---------- */
-
-@media (max-width: 1200px) {
-  .product-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* Tablets */
-@media (max-width: 1000px) {
-  .topbar {
-    min-height: auto;
-    align-items: center;
-    padding: 12px 4%;
-    position: relative;
-  }
-
-  .brand-mark {
-    width: 80px;
-    height: 80px;
-  }
-
-  .navigation {
-    padding: 0;
-    gap: 15px;
-  }
-
-  .navigation a {
-    font-size: 16px;
-  }
-
-  .cart-button {
-    font-size: 16px;
-  }
-
-  #cartCount {
-    min-width: 20px;
-    height: 20px;
-    margin-left: 5px;
-    font-size: 14px;
-  }
-
-  h1 {
-    margin-left: 40px;
-  }
-
-  .hero-description {
-    margin: 0 40px 20px;
-  }
-
-  .primary-button {
-    margin: 0 40px;
+/* =========================================================
+   TABLET E CELULAR (até 860px): blocos empilhados
+   ========================================================= */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 
   .hero-image {
-    min-height: 560px;
-    max-height: 620px;
+    height: clamp(16rem, 62vw, 35rem);
+    min-height: 0;
+    max-height: 85vh;
   }
 
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .course-section {
+    grid-template-columns: 1fr;
+  }
+
+  .course-art {
+    min-height: clamp(16rem, 70vw, 30rem);
+  }
+
+  .course-copy {
+    padding: clamp(1.5rem, 6vw, 3rem);
   }
 }
 
-/* Celulares */
+/* =========================================================
+   CELULAR (até 760px): menu em lista
+   ========================================================= */
 @media (max-width: 760px) {
-  .topbar .brand-mark {
-    width: 105px;
-    height: 105px;
-  }
-
   .menu-toggle {
-    display: block;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
     margin-left: auto;
     background: transparent;
     color: white;
     border: 1px solid #555;
     border-radius: 4px;
-    padding: 9px 12px;
-    font-size: 22px;
+    font-size: 1.375rem;
+    line-height: 1;
   }
 
   .navigation {
@@ -615,163 +704,46 @@ h1 span {
     top: 100%;
     left: 0;
     right: 0;
-    padding: 18px 5%;
+    max-height: 80vh;
+    max-height: 80dvh;
+    overflow-y: auto;
+    padding: 1.125rem max(var(--gutter), env(safe-area-inset-left, 0px));
     background: #111;
     flex-direction: column;
     align-items: stretch;
-    gap: 18px;
+    gap: 0.5rem;
   }
 
   .navigation.show {
     display: flex;
   }
 
-  .hero {
-    grid-template-columns: 1fr;
-    padding: 15px 1% 55px;
-    gap: 30px;
+  .navigation a {
+    padding: 0.6rem 0;
   }
 
-  .hero-copy {
-    padding: 5px;
-  }
-
-  h1 {
-    font-size: clamp(14px, 7vw, 38px);
-    margin: 10px 5px 20px 30px;
-  }
-
-  .hero-description {
-    font-size: 15px;
-    margin: 10px 40px 20px 30px;
-  }
-
-  .primary-button {
-    min-height: 36px;
-    padding: 8px 18px;
-    font-weight: 600;
-    font-size: 18px;
-    margin: 0 30px;
-  }
-
-  .hero-image-wrap,
-  .hero-image {
-    min-height: 290px;
-    max-height: 420px;
-  }
-
-  .intro {
-    padding: 40px 4% 38px;
-  }
-
-  .eyebrow {
-    font-size: 12px;
-  }
-
-  .intro h2,
-  .section-heading h2,
-  .course-copy h2,
-  .contact h2 {
-    font-size: clamp(22px, 5vw, 57px);
-  }
-
-  .intro > p:last-child {
-    max-width: 500px;
-    font-size: 14px;
-  }
-
-  .products {
-    padding: 15px 3% 45px;
-  }
-
-  .section-heading {
-    display: block;
-  }
-
-  .section-heading > p {
-    margin-top: 15px;
-    font-size: clamp(12px, 3vw, 47px);
-  }
-
-  .product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px 15px;
-  }
-
-  .product-info h3 {
-    font-size: 18px;
-  }
-
-  .product-info p {
-    font-size: 12px;
-    min-height: 54px;
-  }
-
-  .product-bottom {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .price {
-    font-size: 16px;
-  }
-
-  .add-button {
-    width: 100%;
-    font-size: 12px;
-  }
-
-  .course-section {
-    grid-template-columns: 1fr;
-  }
-
-  .course-art {
-    min-height: 480px;
-  }
-
-  .course-copy {
-    padding: 20px 10%;
-  }
-
-  .course-copy p:not(.eyebrow) {
-    font-size: 16px;
-  }
-
-  .contact {
-    padding: 65px 7%;
-  }
-
-  .contact > p:not(.eyebrow) {
-    line-height: 1.2;
-    font-size: 15px;
+  .cart-button {
+    justify-content: center;
+    margin-top: 0.5rem;
   }
 
   .footer {
     flex-direction: column;
     text-align: center;
-    font-size: 16px;
-  }
-
-  .primary-button.checkout-button {
-    font-size: 16px;
+    justify-content: center;
   }
 }
 
-@media (max-width: 380px) {
-  .product-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .product-info p {
-    min-height: auto;
-  }
-
+/* =========================================================
+   TELAS MUITO PEQUENAS (até 360px)
+   ========================================================= */
+@media (max-width: 360px) {
   .product-bottom {
-    flex-direction: row;
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .add-button {
-    width: auto;
+    flex-basis: auto;
   }
 }
