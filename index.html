@@ -3,8 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Arte Entrelaçada: peças de macramê feitas à mão, encomendas e cursos para transformar seus espaços."
+    />
+    <meta name="theme-color" content="#050505" />
 
     <title>Arte Entrelaçada | Macramê artesanal</title>
+
+    <link rel="icon" href="img/logo/logo4.png" type="image/png" />
+
+    <!-- Fontes (carregadas aqui em vez de @import no CSS, para não bloquear a renderização) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Arquivo de estilos -->
     <link rel="stylesheet" href="style.css" />
@@ -15,28 +30,42 @@
     <header class="topbar">
       <a class="brand" href="#inicio">
         <img
-          src="img/logo/logo3.jpeg"
+          src="img/logo/logo4.png"
           alt="Arte Entrelaçada"
           class="brand-mark"
         />
       </a>
 
-      <button class="menu-toggle" id="menuToggle">☰</button>
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Abrir menu"
+        aria-controls="navigation"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
 
       <!-- MENU -->
-      <nav class="navigation" id="navigation">
+      <nav class="navigation" id="navigation" aria-label="Menu principal">
         <a href="#produtos">Produtos</a>
         <a href="#cursos">Cursos</a>
-        <a href="#contato">Contatos</a>
+        <a href="#contato">Contato</a>
 
-        <button class="cart-button" id="openCart">
-          Sacola <span id="cartCount">0</span>
+        <button
+          type="button"
+          class="cart-button"
+          id="openCart"
+          aria-controls="cartPanel"
+        >
+          Sacola <span id="cartCount" aria-live="polite">0</span>
         </button>
       </nav>
     </header>
 
-    <!-- BANNER PRINCIPAL -->
     <main>
+      <!-- BANNER PRINCIPAL -->
       <section class="hero" id="inicio">
         <div class="hero-copy">
           <h1>
@@ -48,7 +77,7 @@
             personalidade, aconchego e beleza a cada detalhe.
           </p>
 
-          <a class="primary-button" href="#produtos"> ESCOLHA A SUA </a>
+          <a class="primary-button" href="#produtos">ESCOLHA A SUA</a>
         </div>
 
         <div class="hero-image-wrap">
@@ -60,7 +89,7 @@
         </div>
       </section>
 
-      <!-- SESSÕES CLARAS - PRODUTOS -->
+      <!-- INTRODUÇÃO -->
       <section class="intro section-light">
         <p class="eyebrow">UM POUCO DA NOSSA ARTE</p>
         <h2>Fios, nós e afeto em cada criação.</h2>
@@ -77,16 +106,16 @@
             <p class="eyebrow">NOSSA LOJA</p>
             <h2>Peças que encantam</h2>
           </div>
-          <p>Escolha uma criação para deixar seu cantinho especial..</p>
+          <p>Escolha uma criação para deixar seu cantinho especial.</p>
         </div>
 
+        <!-- Preenchido pelo script.js -->
         <div class="product-grid" id="productGrid"></div>
-
       </section>
 
       <!-- CURSO -->
       <section class="course-section" id="cursos">
-        <div class="course-art"></div>
+        <div class="course-art" aria-hidden="true"></div>
 
         <div class="course-copy">
           <p class="eyebrow">APRENDA UMA NOVA ARTE</p>
@@ -95,16 +124,23 @@
             Aprenda os nós essenciais do macramê e transforme fios em peças
             cheias de personalidade.
           </p>
-          <a class="primary-button" href="#contato"> SAIBA MAIS </a>
+          <a class="primary-button" href="#contato">SAIBA MAIS</a>
         </div>
       </section>
 
-      <!-- contato -->
+      <!-- CONTATO -->
       <section class="contact section-light" id="contato">
         <p class="eyebrow">VAMOS CONVERSAR?</p>
         <h2>Uma peça especial começa com uma ideia.</h2>
         <p>Entre em contato para consultar encomendas e cursos.</p>
-        <a class="primary-button" id="contactLink" href="#">
+        <!-- O href do WhatsApp é definido pelo script.js -->
+        <a
+          class="primary-button"
+          id="contactLink"
+          href="#contato"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           FALE PELO WHATSAPP
         </a>
       </section>
@@ -114,15 +150,25 @@
     <footer class="footer">
       <a class="footer-brand" href="#inicio">Arte Entrelaçada</a>
       <span>Feito à mão, entrelaçado com amor.</span>
-      <span>© <span id="year"></span> Arte Entrelaçada</span>
+      <span>© <span id="year">2026</span> Arte Entrelaçada</span>
     </footer>
 
+    <!-- SACOLA -->
     <div class="cart-overlay" id="cartOverlay" hidden></div>
 
-    <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+    <aside
+      class="cart-panel"
+      id="cartPanel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cartTitle"
+      aria-hidden="true"
+    >
       <div class="cart-header">
-        <h2>Sua sacola</h2>
-        <button id="closeCart">✕</button>
+        <h2 id="cartTitle">Sua sacola</h2>
+        <button type="button" id="closeCart" aria-label="Fechar sacola">
+          ✕
+        </button>
       </div>
 
       <div id="cartItems" class="cart-items">
@@ -134,13 +180,17 @@
           <span>Total</span>
           <strong id="cartTotal">R$ 0,00</strong>
         </div>
-        <button class="primary-button checkout-button" id="checkout">
+        <button
+          type="button"
+          class="primary-button checkout-button"
+          id="checkout"
+        >
           FINALIZAR PELO WHATSAPP
         </button>
       </div>
     </aside>
 
     <!-- Arquivo de funcionalidades -->
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
   </body>
 </html>
